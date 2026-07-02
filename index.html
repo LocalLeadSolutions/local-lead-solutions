@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Local Lead Solutions — AI Consulting for Bakersfield Service Businesses</title>
+<meta name="description" content="Local Lead Solutions helps Bakersfield home-service and local businesses win more jobs with AI: 24/7 lead response, review management, local SEO content, and custom automation powered by Claude.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17;
+  --bg-2:#0f1522;
+  --panel:#131b2b;
+  --panel-2:#182238;
+  --line:rgba(255,255,255,.08);
+  --text:#e8ecf4;
+  --muted:#9aa5b8;
+  --amber:#f5a524;
+  --amber-2:#ff7a2f;
+  --teal:#2dd4bf;
+  --grad:linear-gradient(92deg,#f5a524 0%,#ff7a2f 55%,#ff5d5d 100%);
+  --radius:18px;
+  --font-head:'Sora',sans-serif;
+  --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.6;overflow-x:hidden}
+h1,h2,h3,h4{font-family:var(--font-head);line-height:1.15}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{position:relative;padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+.h2{font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;margin-bottom:16px}
+.sub{color:var(--muted);max-width:640px;font-size:1.05rem}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* ---------- nav ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(11,15,23,.82);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-head);font-weight:700;font-size:1.05rem}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center;font-size:1rem;color:#14100a;font-weight:800}
+.nav-links{display:flex;gap:30px;font-size:.92rem;color:var(--muted)}
+.nav-links a{transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:12px;font-weight:600;font-size:.95rem;cursor:pointer;border:none;transition:transform .2s,box-shadow .2s;font-family:var(--font-body)}
+.btn-primary{background:var(--grad);color:#181008;box-shadow:0 8px 30px rgba(245,165,36,.28)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(245,165,36,.4)}
+.btn-ghost{background:rgba(255,255,255,.05);color:var(--text);border:1px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-sm{padding:9px 18px;font-size:.85rem}
+
+/* ---------- hero ---------- */
+.hero{min-height:100svh;display:flex;align-items:center;padding:140px 0 80px;overflow:hidden}
+#heroCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero-glow{position:absolute;width:900px;height:900px;border-radius:50%;filter:blur(120px);opacity:.16;pointer-events:none}
+.hero-glow.a{background:#f5a524;top:-380px;right:-260px}
+.hero-glow.b{background:#2dd4bf;bottom:-460px;left:-300px;opacity:.09}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;position:relative}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(245,165,36,.1);border:1px solid rgba(245,165,36,.3);color:var(--amber);padding:8px 16px;border-radius:100px;font-size:.82rem;font-weight:600;margin-bottom:26px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--amber);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(245,165,36,.5)}50%{box-shadow:0 0 0 7px rgba(245,165,36,0)}}
+.hero h1{font-size:clamp(2.4rem,5.4vw,4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:24px}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:540px;margin-bottom:36px}
+.type-wrap{color:var(--amber);border-bottom:3px solid rgba(245,165,36,.35)}
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:48px}
+.hero-stats{display:flex;gap:44px;flex-wrap:wrap}
+.hstat .num{font-family:var(--font-head);font-size:1.9rem;font-weight:700}
+.hstat .lbl{font-size:.82rem;color:var(--muted)}
+
+/* hero phone mock */
+.phone{position:relative;width:min(360px,100%);margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:34px;padding:18px;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+.phone::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%);width:90px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.phone-head{display:flex;align-items:center;gap:10px;padding:16px 6px 12px;border-bottom:1px solid var(--line)}
+.phone-avatar{width:34px;height:34px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:700;color:#181008;font-size:.8rem}
+.phone-head .name{font-weight:600;font-size:.9rem}
+.phone-head .status{font-size:.72rem;color:var(--teal)}
+.chat{height:390px;overflow-y:auto;padding:14px 4px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.chat::-webkit-scrollbar{display:none}
+.msg{max-width:82%;padding:10px 14px;border-radius:16px;font-size:.84rem;line-height:1.5;opacity:0;transform:translateY(8px);animation:msgIn .4s forwards}
+@keyframes msgIn{to{opacity:1;transform:none}}
+.msg.lead{align-self:flex-end;background:#26334d;border-bottom-right-radius:4px}
+.msg.ai{align-self:flex-start;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.22);border-bottom-left-radius:4px}
+.msg.ai .tag{display:block;font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--amber);margin-bottom:4px;font-weight:600}
+.typing{align-self:flex-start;display:flex;gap:4px;padding:12px 16px;background:rgba(245,165,36,.12);border-radius:16px;border-bottom-left-radius:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--amber);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.phone-foot{display:flex;align-items:center;gap:10px;padding-top:12px;border-top:1px solid var(--line);font-size:.78rem;color:var(--muted)}
+.phone-foot .clock{margin-left:auto;color:var(--amber);font-weight:600}
+
+/* ---------- marquee ---------- */
+.marquee-band{padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden}
+.marquee{display:flex;gap:56px;width:max-content;animation:scrollX 30s linear infinite}
+.marquee span{display:flex;align-items:center;gap:12px;font-family:var(--font-head);font-weight:600;font-size:.95rem;color:var(--muted);white-space:nowrap}
+.marquee span::before{content:"◆";color:var(--amber);font-size:.6rem}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+
+/* ---------- services ---------- */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.svc{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:32px 28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(245,165,36,.35)}
+.svc::after{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,50%),rgba(245,165,36,.08),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none}
+.svc:hover::after{opacity:1}
+.svc .icon{width:50px;height:50px;border-radius:14px;background:rgba(245,165,36,.12);border:1px solid rgba(245,165,36,.25);display:grid;place-items:center;font-size:1.35rem;margin-bottom:20px}
+.svc h3{font-size:1.15rem;margin-bottom:10px}
+.svc p{font-size:.9rem;color:var(--muted)}
+.svc .pill{display:inline-block;margin-top:16px;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--amber);background:rgba(245,165,36,.1);padding:5px 12px;border-radius:100px}
+
+/* ---------- demo tabs ---------- */
+.demo-shell{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:36px;margin-top:52px}
+.demo-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.demo-tab{padding:10px 20px;border-radius:100px;font-size:.88rem;font-weight:600;color:var(--muted);background:rgba(255,255,255,.04);border:1px solid var(--line);cursor:pointer;transition:all .25s;font-family:var(--font-body)}
+.demo-tab.active{background:var(--grad);color:#181008;border-color:transparent}
+.demo-panels{position:relative;min-height:420px}
+.demo-panel{display:none;animation:fadeUp .45s}
+.demo-panel.active{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
+.demo-copy h3{font-size:1.5rem;margin-bottom:14px}
+.demo-copy p{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.demo-copy ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.demo-copy li{display:flex;gap:10px;font-size:.9rem;color:var(--text)}
+.demo-copy li::before{content:"✓";color:var(--teal);font-weight:700}
+.demo-stage{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;min-height:380px;display:flex;flex-direction:column}
+.review-card{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;cursor:pointer;transition:border-color .2s;font-size:.86rem}
+.review-card:hover{border-color:rgba(245,165,36,.4)}
+.review-card .stars{color:var(--amber);letter-spacing:2px;font-size:.8rem}
+.review-card .who{font-weight:600;font-size:.8rem;margin-top:6px;color:var(--muted)}
+.gen-out{background:rgba(45,212,191,.06);border:1px solid rgba(45,212,191,.25);border-radius:12px;padding:16px;font-size:.86rem;min-height:120px;white-space:pre-wrap}
+.gen-out .lbl{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:8px}
+.caret{display:inline-block;width:8px;height:15px;background:var(--teal);vertical-align:-2px;animation:blink 1s infinite}
+.stage-note{font-size:.75rem;color:var(--muted);margin-top:auto;padding-top:14px}
+
+/* ROI calculator */
+.roi{display:flex;flex-direction:column;gap:22px}
+.roi label{font-size:.85rem;font-weight:600;display:flex;justify-content:space-between}
+.roi label output{color:var(--amber);font-family:var(--font-head)}
+input[type=range]{width:100%;appearance:none;height:6px;border-radius:3px;background:rgba(255,255,255,.12);outline:none}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;border-radius:50%;background:var(--grad);cursor:pointer;box-shadow:0 2px 10px rgba(245,165,36,.5)}
+.roi-result{background:linear-gradient(135deg,rgba(245,165,36,.12),rgba(255,122,47,.06));border:1px solid rgba(245,165,36,.3);border-radius:16px;padding:24px;text-align:center;margin-top:6px}
+.roi-result .big{font-family:var(--font-head);font-size:2.4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.roi-result .cap{font-size:.82rem;color:var(--muted)}
+
+/* ---------- stats band ---------- */
+.stats-band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center}
+.stat .num{font-family:var(--font-head);font-size:clamp(2.2rem,4vw,3.2rem);font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat .lbl{color:var(--muted);font-size:.9rem;margin-top:6px}
+
+/* ---------- industries ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:44px}
+.chip{padding:12px 22px;border-radius:100px;border:1px solid var(--line);background:var(--panel);font-size:.9rem;font-weight:500;display:flex;gap:9px;align-items:center;transition:all .25s;cursor:default}
+.chip:hover{border-color:rgba(245,165,36,.45);transform:translateY(-3px);background:var(--panel-2)}
+
+/* ---------- process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px;counter-reset:step}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px 26px;position:relative}
+.step::before{counter-increment:step;content:"0" counter(step);font-family:var(--font-head);font-size:2.6rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9;display:block;margin-bottom:14px}
+.step h3{font-size:1.05rem;margin-bottom:8px}
+.step p{font-size:.86rem;color:var(--muted)}
+
+/* ---------- testimonials ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:30px;font-size:.92rem;color:var(--text)}
+.quote .stars{color:var(--amber);letter-spacing:3px;margin-bottom:14px}
+.quote .who{margin-top:18px;display:flex;align-items:center;gap:12px}
+.quote .who .av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;font-weight:700;color:#181008;font-size:.85rem}
+.quote .who .nm{font-weight:600;font-size:.86rem}
+.quote .who .co{font-size:.76rem;color:var(--muted)}
+
+/* ---------- CTA / contact ---------- */
+.cta-box{background:linear-gradient(135deg,rgba(245,165,36,.14),rgba(255,93,93,.07));border:1px solid rgba(245,165,36,.3);border-radius:28px;padding:70px 50px;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;overflow:hidden}
+.cta-box::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:var(--amber);filter:blur(160px);opacity:.12;top:-200px;right:-140px}
+.cta-box h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin-bottom:16px}
+.cta-box p{color:var(--muted);margin-bottom:28px}
+.contact-form{display:flex;flex-direction:column;gap:14px;position:relative}
+.contact-form input,.contact-form select,.contact-form textarea{background:rgba(11,15,23,.7);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--text);font-family:var(--font-body);font-size:.92rem;outline:none;transition:border-color .2s;width:100%}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--amber)}
+.contact-form textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form-note{font-size:.78rem;color:var(--muted);text-align:center}
+
+/* ---------- footer ---------- */
+footer{border-top:1px solid var(--line);padding:56px 0 40px;background:var(--bg-2)}
+.foot-grid{display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap;margin-bottom:40px}
+.foot-grid .col h4{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:16px}
+.foot-grid .col a{display:block;font-size:.9rem;color:var(--muted);margin-bottom:10px;transition:color .2s}
+.foot-grid .col a:hover{color:var(--amber)}
+.foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media (max-width:960px){
+  .hero-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .quotes{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr;gap:40px}
+  .demo-panel.active{grid-template-columns:1fr}
+  .cta-box{grid-template-columns:1fr;padding:50px 30px}
+  .nav-links{display:none}
+}
+@media (max-width:600px){
+  .services-grid,.steps,.form-row{grid-template-columns:1fr}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo"><span class="logo-mark">LL</span>Local Lead Solutions</a>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#demos">Live Demos</a>
+      <a href="#industries">Industries</a>
+      <a href="#process">Process</a>
+      <a href="#results">Results</a>
+    </div>
+    <a href="#contact" class="btn btn-primary btn-sm">Free AI Audit</a>
+  </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-glow a"></div>
+  <div class="hero-glow b"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="hero-badge"><span class="dot"></span>Bakersfield, CA · Serving Kern County</span>
+      <h1>Your competitors sleep.<br>Your <span class="grad-text">AI doesn't.</span></h1>
+      <p class="lede">We help Bakersfield service businesses <span class="type-wrap" id="typer">answer every lead in seconds</span><br>— powered by Claude, the world's most advanced AI, set up and managed for you.</p>
+      <div class="hero-ctas">
+        <a href="#contact" class="btn btn-primary">Get Your Free AI Audit →</a>
+        <a href="#demos" class="btn btn-ghost">▶ Watch AI Work Live</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="num"><span data-count="78">0</span>%</div><div class="lbl">of jobs go to the first responder</div></div>
+        <div class="hstat"><div class="num">&lt;<span data-count="60">0</span>s</div><div class="lbl">AI response time, 24/7</div></div>
+        <div class="hstat"><div class="num">$<span data-count="1200">0</span>+</div><div class="lbl">avg. value of one saved job</div></div>
+      </div>
+    </div>
+    <div class="phone">
+      <div class="phone-head">
+        <div class="phone-avatar">AI</div>
+        <div>
+          <div class="name">Valley Plumbing Co. — AI Assistant</div>
+          <div class="status">● Online · responds in seconds</div>
+        </div>
+      </div>
+      <div class="chat" id="heroChat"></div>
+      <div class="phone-foot">Missed call → instant text-back <span class="clock" id="clock">2:47 AM</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-band">
+  <div class="marquee" id="marquee">
+    <span>24/7 Lead Response</span><span>Missed-Call Text-Back</span><span>Review Management</span><span>Local SEO Content</span><span>AI Receptionist</span><span>Quote Follow-Up</span><span>Custom Dashboards</span><span>Workflow Automation</span><span>AI Staff Training</span>
+  </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<section id="services">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">What We Do</span>
+      <h2 class="h2">Everything AI can do for a <span class="grad-text">local business</span> — done for you</h2>
+      <p class="sub">You don't need to learn AI. You need more booked jobs. We build, install, and manage Claude-powered systems that work while you're on the job site.</p>
+    </div>
+    <div class="services-grid">
+      <div class="svc reveal"><div class="icon">💬</div><h3>24/7 AI Lead Response</h3><p>Every call, text, form fill, and Facebook message answered in under 60 seconds — day or night. The AI qualifies the lead, answers questions, and books the appointment.</p><span class="pill">Most Popular</span></div>
+      <div class="svc reveal"><div class="icon">📞</div><h3>Missed-Call Text-Back</h3><p>62% of calls to small businesses go unanswered. When you miss one, the AI instantly texts the caller, keeps the conversation going, and saves the job before they call your competitor.</p><span class="pill">Revenue Saver</span></div>
+      <div class="svc reveal"><div class="icon">⭐</div><h3>Review Management</h3><p>The AI drafts personal, on-brand replies to every Google review — good or bad — and runs follow-up campaigns that turn happy customers into 5-star reviews on autopilot.</p><span class="pill">Reputation</span></div>
+      <div class="svc reveal"><div class="icon">📍</div><h3>Local SEO &amp; Content</h3><p>City pages, service pages, Google Business posts, and blog content written for Bakersfield search terms — "water heater repair Bakersfield" should find <em>you</em>, not the other guy.</p><span class="pill">Get Found</span></div>
+      <div class="svc reveal"><div class="icon">⚙️</div><h3>Workflow Automation</h3><p>Estimates, invoices, follow-ups, scheduling reminders, and CRM updates — automated end-to-end. We connect the tools you already use and remove hours of admin every week.</p><span class="pill">Time Back</span></div>
+      <div class="svc reveal"><div class="icon">🎓</div><h3>AI Consulting &amp; Training</h3><p>A roadmap for your business: where AI saves you money, where it wins you jobs, and hands-on training so your office staff uses it confidently. No jargon, just results.</p><span class="pill">Strategy</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIVE DEMOS ================= -->
+<section id="demos" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">See It Working</span>
+      <h2 class="h2">Don't take our word for it. <span class="grad-text">Watch the AI work.</span></h2>
+      <p class="sub">These are live, interactive demos running right on this page — the same kind of AI systems we install for our clients.</p>
+    </div>
+    <div class="demo-shell reveal">
+      <div class="demo-tabs">
+        <button class="demo-tab active" data-panel="p-review">⭐ Review Reply Writer</button>
+        <button class="demo-tab" data-panel="p-roi">💰 Missed-Call ROI Calculator</button>
+        <button class="demo-tab" data-panel="p-content">✍️ Instant Content Writer</button>
+      </div>
+      <div class="demo-panels">
+
+        <!-- Review demo -->
+        <div class="demo-panel active" id="p-review">
+          <div class="demo-copy">
+            <h3>AI that answers every review — in your voice</h3>
+            <p>Click any review on the right and watch the AI write a personal, professional reply instantly. Now imagine that on every review, every day, without you lifting a finger.</p>
+            <ul>
+              <li>Replies to positive reviews to boost local SEO</li>
+              <li>De-escalates negative reviews professionally</li>
+              <li>Matches your tone — friendly, professional, or both</li>
+            </ul>
+          </div>
+          <div class="demo-stage">
+            <div class="review-card" data-reply="Thank you so much, Maria! Getting your AC back up before the weekend heat hit was our pleasure — that's exactly why we offer same-day service here in Bakersfield. Enjoy the cool air, and don't hesitate to call us for your fall tune-up! — The Team">
+              <div class="stars">★★★★★</div>
+              "They came out same-day and fixed our AC before the 105° weekend. Lifesavers!"
+              <div class="who">— Maria G., Southwest Bakersfield</div>
+            </div>
+            <div class="review-card" data-reply="Hi James, thank you for the honest feedback — you're right, and we're sorry we missed our arrival window. That's not the standard we hold ourselves to. Our manager would like to make this right; please call us at (661) 555-0100 so we can take care of you personally. — The Team">
+              <div class="stars">★★☆☆☆</div>
+              "Work was fine but they showed up 2 hours late without calling."
+              <div class="who">— James R., Rosedale</div>
+            </div>
+            <div class="gen-out" id="reviewOut"><span class="lbl">AI Reply · generated in 1.2s</span><span id="reviewText">👆 Click a review above to watch the AI respond…</span></div>
+            <div class="stage-note">Demo simulation — your live system replies through your actual Google Business Profile.</div>
+          </div>
+        </div>
+
+        <!-- ROI demo -->
+        <div class="demo-panel" id="p-roi">
+          <div class="demo-copy">
+            <h3>What are missed calls actually costing you?</h3>
+            <p>Most owners guess low. Slide the numbers to match your business and see the revenue walking out the door every month — revenue an AI answering system captures automatically.</p>
+            <ul>
+              <li>Based on your real call volume and job value</li>
+              <li>Assumes AI recovers just 30% of missed calls</li>
+              <li>Compare that to the cost of one part-time hire</li>
+            </ul>
+          </div>
+          <div class="demo-stage">
+            <div class="roi">
+              <div>
+                <label>Missed calls per week <output id="oCalls">15</output></label>
+                <input type="range" id="rCalls" min="1" max="60" value="15">
+              </div>
+              <div>
+                <label>Average job value <output id="oValue">$450</output></label>
+                <input type="range" id="rValue" min="50" max="5000" step="50" value="450">
+              </div>
+              <div>
+                <label>Close rate on answered leads <output id="oClose">40%</output></label>
+                <input type="range" id="rClose" min="10" max="90" step="5" value="40">
+              </div>
+              <div class="roi-result">
+                <div class="cap">Estimated revenue recovered per month</div>
+                <div class="big" id="roiOut">$3,510</div>
+                <div class="cap" id="roiYear">That's $42,120 per year you're leaving on the table.</div>
+              </div>
+            </div>
+            <div class="stage-note">Estimate: missed calls × 4.33 weeks × 30% AI recovery × close rate × job value.</div>
+          </div>
+        </div>
+
+        <!-- Content demo -->
+        <div class="demo-panel" id="p-content">
+          <div class="demo-copy">
+            <h3>Marketing content in seconds, not weekends</h3>
+            <p>Pick a business type and watch the AI write a Google Business post built for Bakersfield customers. We generate service pages, posts, emails, and ads — all in your brand voice.</p>
+            <ul>
+              <li>Local keywords baked in (Bakersfield, Kern County, 93301+)</li>
+              <li>Google Business posts, emails, ads &amp; service pages</li>
+              <li>Reviewed by you, published on schedule</li>
+            </ul>
+          </div>
+          <div class="demo-stage">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+              <button class="demo-tab content-btn" data-out="🌡️ Bakersfield, that first 100° week is coming. Is your AC ready? Our 21-point summer tune-up catches small problems before they become $2,000 weekend emergencies. Book this week and get $30 off — Kern County's trusted comfort team since day one. Call now, slots fill fast!">HVAC</button>
+              <button class="demo-tab content-btn" data-out="💧 Hard water is rough on Bakersfield homes — and rougher on water heaters. If yours is 8+ years old, don't wait for the cold-shower surprise. Free water heater inspection with any service call this month. Licensed, local, and on time. Schedule today!">Plumbing</button>
+              <button class="demo-tab content-btn" data-out="🌿 Your lawn survived another Bakersfield summer — now's the time to bring it back. Fall aeration + overseeding gets roots deep before winter. Northwest &amp; Southwest routes have 5 openings left this month. Free quote in 24 hours — text us a photo of your yard!">Landscaping</button>
+            </div>
+            <div class="gen-out" style="flex:1"><span class="lbl">Google Business Post · AI-generated</span><span id="contentText">👆 Pick an industry to generate a post…</span></div>
+            <div class="stage-note">Demo simulation — live systems generate unlimited content tailored to your services and season.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats-band" id="results">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat reveal"><div class="num"><span data-count="62">0</span>%</div><div class="lbl">of calls to small businesses go unanswered</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="391">0</span>%</div><div class="lbl">higher conversion when leads get a reply in 1 min</div></div>
+      <div class="stat reveal"><div class="num"><span data-count="15">0</span>+ hrs</div><div class="lbl">of admin work automated per week</div></div>
+      <div class="stat reveal"><div class="num">24/7</div><div class="lbl">your AI never takes a day off</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INDUSTRIES ================= -->
+<section id="industries">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Who We Serve</span>
+      <h2 class="h2">Built for the businesses that <span class="grad-text">keep Bakersfield running</span></h2>
+      <p class="sub">If your phone ringing means money, AI can make it ring more — and make sure every ring turns into a booked job.</p>
+    </div>
+    <div class="chips reveal">
+      <span class="chip">🔧 HVAC</span>
+      <span class="chip">🚿 Plumbing</span>
+      <span class="chip">⚡ Electrical</span>
+      <span class="chip">🏠 Roofing</span>
+      <span class="chip">🌿 Landscaping</span>
+      <span class="chip">🧹 Cleaning Services</span>
+      <span class="chip">🐜 Pest Control</span>
+      <span class="chip">🚗 Auto Repair</span>
+      <span class="chip">🦷 Dental &amp; Med Spas</span>
+      <span class="chip">⚖️ Law Offices</span>
+      <span class="chip">🏋️ Gyms &amp; Studios</span>
+      <span class="chip">🏘️ Real Estate &amp; Property Mgmt</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">How It Works</span>
+      <h2 class="h2">From "what's AI?" to <span class="grad-text">booked jobs</span> in 2 weeks</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Free AI Audit</h3><p>We call your business like a customer, review your online presence, and show you exactly where leads are slipping through — in a 20-minute call.</p></div>
+      <div class="step reveal"><h3>Custom Game Plan</h3><p>You get a plain-English roadmap: which AI systems fit your business, what they'll cost, and what they'll return. No obligation.</p></div>
+      <div class="step reveal"><h3>We Build &amp; Install</h3><p>We set up your AI systems, connect them to your phone, website, and Google profile, and train them on your services and pricing.</p></div>
+      <div class="step reveal"><h3>You Watch It Work</h3><p>A simple monthly report shows leads captured, reviews answered, and hours saved. We tune and improve it every month.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section>
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">Client Results</span>
+      <h2 class="h2">Local owners. <span class="grad-text">Real numbers.</span></h2>
+    </div>
+    <div class="quotes">
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        "I used to lose every call that came in while I was under a house. Now the AI texts them back before I've even seen the missed call. We booked 11 extra jobs the first month."
+        <div class="who"><div class="av">MT</div><div><div class="nm">Mike T.</div><div class="co">Plumbing Contractor, Bakersfield</div></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        "Every single Google review gets a thoughtful reply now, and our rating went from 4.2 to 4.8. Customers literally mention it when they call."
+        <div class="who"><div class="av">SR</div><div><div class="nm">Sandra R.</div><div class="co">Cleaning Company, Rosedale</div></div></div>
+      </div>
+      <div class="quote reveal">
+        <div class="stars">★★★★★</div>
+        "The consulting alone paid for itself. They found four things we were paying people to do that the AI now handles overnight. My office manager finally takes lunch."
+        <div class="who"><div class="av">DV</div><div><div class="nm">David V.</div><div class="co">HVAC Company, Kern County</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / CONTACT ================= -->
+<section id="contact" style="padding-top:40px">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <div>
+        <h2>Find out what AI can do for <span class="grad-text">your business</span> — free.</h2>
+        <p>Get a free AI audit: we'll show you exactly where you're losing leads today and what an AI system would recover. 20 minutes, no pressure, no jargon.</p>
+        <div style="display:flex;flex-direction:column;gap:12px;font-size:.95rem">
+          <div>📧 <a href="mailto:localleadsolutions.llc@gmail.com" style="color:var(--amber)">localleadsolutions.llc@gmail.com</a></div>
+          <div>📍 Bakersfield, CA — serving all of Kern County</div>
+          <div>⚡ Powered by Claude — the world's most advanced AI</div>
+        </div>
+      </div>
+      <form class="contact-form" id="contactForm">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="tel" name="phone" placeholder="Phone">
+        </div>
+        <input type="email" name="email" placeholder="Email" required>
+        <select name="biz" required>
+          <option value="" disabled selected>What kind of business?</option>
+          <option>HVAC / Plumbing / Electrical</option>
+          <option>Roofing / Construction</option>
+          <option>Landscaping / Cleaning / Pest Control</option>
+          <option>Auto / Health / Legal / Fitness</option>
+          <option>Other local business</option>
+        </select>
+        <textarea name="msg" placeholder="Biggest headache right now? (missed calls, slow follow-up, reviews, admin work…)"></textarea>
+        <button type="submit" class="btn btn-primary" style="justify-content:center">Request My Free AI Audit</button>
+        <div class="form-note" id="formNote">We reply within one business day — usually faster.</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="col" style="max-width:300px">
+        <a href="#top" class="logo" style="margin-bottom:16px"><span class="logo-mark">LL</span>Local Lead Solutions</a>
+        <p style="font-size:.85rem;color:var(--muted)">AI consulting and automation for local service businesses in Bakersfield and Kern County, California.</p>
+      </div>
+      <div class="col">
+        <h4>Services</h4>
+        <a href="#services">24/7 Lead Response</a>
+        <a href="#services">Missed-Call Text-Back</a>
+        <a href="#services">Review Management</a>
+        <a href="#services">Local SEO &amp; Content</a>
+        <a href="#services">AI Consulting</a>
+      </div>
+      <div class="col">
+        <h4>Company</h4>
+        <a href="#demos">Live Demos</a>
+        <a href="#process">How It Works</a>
+        <a href="#results">Results</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="col">
+        <h4>Get In Touch</h4>
+        <a href="mailto:localleadsolutions.llc@gmail.com">localleadsolutions.llc@gmail.com</a>
+        <a href="#contact">Bakersfield, CA</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Local Lead Solutions LLC. All rights reserved.</span>
+      <span>Proudly built with AI in Bakersfield, CA 🌴</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* nav scroll state */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+/* scroll reveal */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* animated counters */
+const cio = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  cio.unobserve(e.target);
+  const el = e.target, target = +el.dataset.count;
+  if (reduceMotion) { el.textContent = target.toLocaleString(); return; }
+  const t0 = performance.now(), dur = 1600;
+  (function tick(t){
+    const p = Math.min((t - t0) / dur, 1), ease = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(target * ease).toLocaleString();
+    if (p < 1) requestAnimationFrame(tick);
+  })(t0);
+}), {threshold:.6});
+document.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
+
+/* hero headline typer */
+const phrases = ['answer every lead in seconds','reply to every Google review','never miss another call','book jobs while they sleep','automate the busywork'];
+const typer = document.getElementById('typer');
+if (!reduceMotion) (async function loop(){
+  let i = 0;
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  while (true) {
+    const ph = phrases[i % phrases.length];
+    for (let c = 0; c <= ph.length; c++) { typer.textContent = ph.slice(0, c); await sleep(38); }
+    await sleep(2200);
+    for (let c = ph.length; c >= 0; c--) { typer.textContent = ph.slice(0, c); await sleep(16); }
+    i++;
+  }
+})();
+
+/* live clock in phone */
+const clock = document.getElementById('clock');
+setInterval(() => {
+  clock.textContent = new Date().toLocaleTimeString([], {hour:'numeric', minute:'2-digit'});
+}, 1000);
+
+/* hero chat auto-play */
+const chatScript = [
+  {who:'lead', text:'Hi, my water heater is leaking everywhere. Are you open??', delay: 1200},
+  {who:'ai',   text:"Hi! Yes — we're available 24/7 for emergencies. I'm so sorry about the leak! First, can you shut off the cold-water valve on top of the tank? That'll stop most of the flow.", delay: 2400},
+  {who:'lead', text:'Ok done!! Can someone come tonight?', delay: 2200},
+  {who:'ai',   text:'Done ✅ Our on-call tech can be at your place between 3:30–4:00 AM, or first thing at 7:00 AM. Which works better?', delay: 2400},
+  {who:'lead', text:'7am please 🙏', delay: 1800},
+  {who:'ai',   text:"You're booked for 7:00 AM 📅 You'll get a text confirmation with your tech's name and photo. Try to keep the area dry, and call anytime if it gets worse!", delay: 2400},
+];
+const chatBox = document.getElementById('heroChat');
+async function playChat(){
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  while (true) {
+    chatBox.innerHTML = '';
+    for (const m of chatScript) {
+      if (m.who === 'ai' && !reduceMotion) {
+        const t = document.createElement('div');
+        t.className = 'typing';
+        t.innerHTML = '<i></i><i></i><i></i>';
+        chatBox.appendChild(t);
+        chatBox.scrollTop = chatBox.scrollHeight;
+        await sleep(1100);
+        t.remove();
+      }
+      const d = document.createElement('div');
+      d.className = 'msg ' + m.who;
+      d.innerHTML = (m.who === 'ai' ? '<span class="tag">AI · instant</span>' : '') + m.text;
+      chatBox.appendChild(d);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      await sleep(reduceMotion ? 400 : m.delay);
+    }
+    await sleep(5000);
+  }
+}
+playChat();
+
+/* service card cursor glow */
+document.querySelectorAll('.svc').forEach(card => {
+  card.addEventListener('pointermove', e => {
+    const r = card.getBoundingClientRect();
+    card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+    card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  });
+});
+
+/* demo tabs */
+document.querySelectorAll('.demo-tab[data-panel]').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.demo-tab[data-panel]').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.demo-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.panel).classList.add('active');
+  });
+});
+
+/* typewriter helper */
+let typeToken = 0;
+async function typeInto(el, text){
+  const token = ++typeToken;
+  el.innerHTML = '';
+  if (reduceMotion) { el.textContent = text; return; }
+  const caret = document.createElement('span');
+  caret.className = 'caret';
+  el.appendChild(caret);
+  for (let i = 0; i < text.length; i++) {
+    if (token !== typeToken) return;
+    caret.insertAdjacentText('beforebegin', text[i]);
+    await new Promise(r => setTimeout(r, 14));
+  }
+  caret.remove();
+}
+
+/* review reply demo */
+document.querySelectorAll('.review-card').forEach(card => {
+  card.addEventListener('click', () => typeInto(document.getElementById('reviewText'), card.dataset.reply));
+});
+
+/* content demo */
+document.querySelectorAll('.content-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.content-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    typeInto(document.getElementById('contentText'), btn.dataset.out);
+  });
+});
+
+/* ROI calculator */
+const rCalls = document.getElementById('rCalls'), rValue = document.getElementById('rValue'), rClose = document.getElementById('rClose');
+function calcROI(){
+  const calls = +rCalls.value, value = +rValue.value, close = +rClose.value / 100;
+  document.getElementById('oCalls').textContent = calls;
+  document.getElementById('oValue').textContent = '$' + value.toLocaleString();
+  document.getElementById('oClose').textContent = Math.round(close * 100) + '%';
+  const monthly = Math.round(calls * 4.33 * 0.30 * close * value);
+  document.getElementById('roiOut').textContent = '$' + monthly.toLocaleString();
+  document.getElementById('roiYear').textContent = "That's $" + (monthly * 12).toLocaleString() + ' per year you\'re leaving on the table.';
+}
+[rCalls, rValue, rClose].forEach(r => r.addEventListener('input', calcROI));
+calcROI();
+
+/* contact form -> mailto */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const body = `Name: ${f.get('name')}\nPhone: ${f.get('phone')}\nEmail: ${f.get('email')}\nBusiness: ${f.get('biz')}\n\n${f.get('msg')}`;
+  location.href = 'mailto:localleadsolutions.llc@gmail.com?subject=' +
+    encodeURIComponent('Free AI Audit Request — ' + f.get('name')) +
+    '&body=' + encodeURIComponent(body);
+  document.getElementById('formNote').textContent = '✅ Opening your email app — just hit send!';
+});
+
+/* hero particle field */
+(function(){
+  if (reduceMotion) return;
+  const cv = document.getElementById('heroCanvas'), ctx = cv.getContext('2d');
+  let W, H, pts = [];
+  function resize(){
+    W = cv.width = cv.offsetWidth * devicePixelRatio;
+    H = cv.height = cv.offsetHeight * devicePixelRatio;
+    const n = Math.min(90, Math.floor(W / 22));
+    pts = Array.from({length:n}, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - .5) * .25 * devicePixelRatio,
+      vy: (Math.random() - .5) * .25 * devicePixelRatio,
+    }));
+  }
+  resize();
+  addEventListener('resize', resize);
+  (function draw(){
+    ctx.clearRect(0, 0, W, H);
+    const R = 130 * devicePixelRatio;
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > W) p.vx *= -1;
+      if (p.y < 0 || p.y > H) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const a = pts[i], b = pts[j], dx = a.x - b.x, dy = a.y - b.y;
+        const d = Math.hypot(dx, dy);
+        if (d < R) {
+          ctx.strokeStyle = `rgba(245,165,36,${.12 * (1 - d / R)})`;
+          ctx.lineWidth = devicePixelRatio;
+          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+    }
+    ctx.fillStyle = 'rgba(245,165,36,.4)';
+    for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.6 * devicePixelRatio, 0, 7); ctx.fill(); }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* duplicate marquee content for seamless loop */
+const mq = document.getElementById('marquee');
+mq.innerHTML += mq.innerHTML;
+</script>
+</body>
+</html>
